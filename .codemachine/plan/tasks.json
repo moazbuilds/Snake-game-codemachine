@@ -1,0 +1,323 @@
+[
+  {
+    "task_id": "I1.T1",
+    "iteration_id": "I1",
+    "iteration_goal": "Establish project workspace scaffolding and produce baseline architecture diagrams/documentation.",
+    "description": "Initialize pnpm workspace, shared TypeScript config, linting/formatting setup, and directory skeleton matching Section 3.",
+    "agent_type_hint": "SetupAgent",
+    "inputs": "Snake Game specification; Section 3 of this plan.",
+    "target_files": [
+      "package.json",
+      "pnpm-workspace.yaml",
+      "tsconfig.base.json",
+      ".editorconfig",
+      ".gitignore",
+      ".eslintrc.cjs",
+      ".eslintignore",
+      "README.md",
+      "docs/",
+      "api/",
+      "apps/",
+      "packages/",
+      "tests/",
+      "scripts/"
+    ],
+    "input_files": [],
+    "deliverables": "pnpm-managed monorepo scaffold with placeholder scripts (build, lint, test), documented run instructions in README.md.",
+    "acceptance_criteria": "pnpm install succeeds without errors; pnpm lint and pnpm test placeholder scripts execute (even if they noop); directory structure matches Section 3.",
+    "dependencies": [],
+    "parallelizable": false,
+    "done": false
+  },
+  {
+    "task_id": "I1.T2",
+    "iteration_id": "I1",
+    "iteration_goal": "Establish project workspace scaffolding and produce baseline architecture diagrams/documentation.",
+    "description": "Generate PlantUML context, container, and core component diagrams reflecting Section 2 architecture.",
+    "agent_type_hint": "DiagrammingAgent",
+    "inputs": "Section 2 of this plan; Snake Game specification.",
+    "target_files": [
+      "docs/diagrams/system_context.puml",
+      "docs/diagrams/container_overview.puml",
+      "docs/diagrams/core_components.puml"
+    ],
+    "input_files": [
+      "docs/diagrams/"
+    ],
+    "deliverables": "PlantUML diagram sources covering context, container, and core component views.",
+    "acceptance_criteria": "Diagrams render via PlantUML without syntax errors; component responsibilities align with Section 2 descriptions; files stored under docs/diagrams/.",
+    "dependencies": [
+      "I1.T1"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I1.T3",
+    "iteration_id": "I1",
+    "iteration_goal": "Establish project workspace scaffolding and produce baseline architecture diagrams/documentation.",
+    "description": "Document data model ERD (Mermaid) and frame update sequence (PlantUML), plus summarize architecture rationale.",
+    "agent_type_hint": "DocumentationAgent",
+    "inputs": "Section 2 of this plan; diagrams from I1.T2.",
+    "target_files": [
+      "docs/diagrams/data_model.mmd",
+      "docs/diagrams/frame_update_sequence.puml",
+      "docs/guides/architecture_overview.md"
+    ],
+    "input_files": [
+      "docs/diagrams/core_components.puml",
+      "docs/diagrams/"
+    ],
+    "deliverables": "Mermaid ERD, PlantUML sequence diagram, supporting architecture overview markdown.",
+    "acceptance_criteria": "Mermaid diagram passes lint (e.g., mmdc or mermaid CLI); sequence diagram renders; overview markdown references diagrams with relative paths and states key architectural decisions.",
+    "dependencies": [
+      "I1.T2"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I2.T1",
+    "iteration_id": "I2",
+    "iteration_goal": "Implement deterministic core game engine library with automated tests and documented APIs.",
+    "description": "Build packages/core TypeScript library implementing game loop, state model, input port, renderer port, persistence interfaces, RNG wrapper, and collision logic.",
+    "agent_type_hint": "BackendAgent",
+    "inputs": "Section 2 and Section 2.1 artifacts (I1.T2, I1.T3).",
+    "target_files": [
+      "packages/core/package.json",
+      "packages/core/tsconfig.json",
+      "packages/core/src/index.ts",
+      "packages/core/src/gameLoop.ts",
+      "packages/core/src/state.ts",
+      "packages/core/src/snake.ts",
+      "packages/core/src/food.ts",
+      "packages/core/src/persistence.ts",
+      "packages/core/src/types.ts",
+      "packages/core/src/random.ts"
+    ],
+    "input_files": [
+      "docs/diagrams/core_components.puml",
+      "docs/diagrams/data_model.mmd",
+      "docs/diagrams/frame_update_sequence.puml",
+      "docs/guides/architecture_overview.md"
+    ],
+    "deliverables": "Compilable TypeScript module exposing typed APIs for adapters, pnpm scripts for build/test within package.",
+    "acceptance_criteria": "pnpm --filter @snake-game/core build succeeds without TypeScript errors; exported interfaces match diagrams; engine enforces 20x20 grid, initial length 3, speed constraints.",
+    "dependencies": [
+      "I1.T3"
+    ],
+    "parallelizable": false,
+    "done": false
+  },
+  {
+    "task_id": "I2.T2",
+    "iteration_id": "I2",
+    "iteration_goal": "Implement deterministic core game engine library with automated tests and documented APIs.",
+    "description": "Author deterministic unit tests for core engine covering movement, growth, collisions, and food spawning using Vitest.",
+    "agent_type_hint": "TestingAgent",
+    "inputs": "Core implementation from I2.T1; Section 5 testing expectations.",
+    "target_files": [
+      "packages/core/tests/gameLoop.spec.ts",
+      "packages/core/tests/collision.spec.ts",
+      "packages/core/tests/food.spec.ts",
+      "vitest.config.ts"
+    ],
+    "input_files": [
+      "packages/core/src/index.ts",
+      "packages/core/src/gameLoop.ts"
+    ],
+    "deliverables": "Vitest specs with seeded RNG, configured test script in package.",
+    "acceptance_criteria": "pnpm --filter @snake-game/core test passes; coverage includes tick progression, boundary collisions, self-collision, food placement avoidance of snake body.",
+    "dependencies": [
+      "I2.T1"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I2.T3",
+    "iteration_id": "I2",
+    "iteration_goal": "Implement deterministic core game engine library with automated tests and documented APIs.",
+    "description": "Produce Markdown API reference detailing core engine public interfaces, expected adapter responsibilities, configuration, and timing semantics.",
+    "agent_type_hint": "DocumentationAgent",
+    "inputs": "Outputs from I2.T1, I2.T2; Section 2.1 artifact list.",
+    "target_files": [
+      "api/core_engine.md"
+    ],
+    "input_files": [
+      "packages/core/src/index.ts",
+      "packages/core/src/types.ts",
+      "docs/diagrams/frame_update_sequence.puml"
+    ],
+    "deliverables": "Markdown specification with tables/code snippets of TypeScript interfaces, lifecycle descriptions, and integration notes.",
+    "acceptance_criteria": "Document sections cover API overview, initialization, tick loop usage, and persistence hooks; internal links resolve; examples compile when copy-pasted into TypeScript.",
+    "dependencies": [
+      "I2.T1",
+      "I2.T2"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I3.T1",
+    "iteration_id": "I3",
+    "iteration_goal": "Deliver functional terminal UI adapter with persistence, controls, and integration tests.",
+    "description": "Implement apps/cli Node.js application using blessed to render grid, capture input, and host game loop via core engine.",
+    "agent_type_hint": "BackendAgent",
+    "inputs": "Core engine package; api/core_engine.md; diagrams from I1.",
+    "target_files": [
+      "apps/cli/package.json",
+      "apps/cli/tsconfig.json",
+      "apps/cli/src/main.ts",
+      "apps/cli/src/renderer.ts",
+      "apps/cli/src/input.ts",
+      "apps/cli/src/persistence.ts",
+      "apps/cli/src/config.ts"
+    ],
+    "input_files": [
+      "api/core_engine.md",
+      "packages/core/src/index.ts"
+    ],
+    "deliverables": "Executable CLI entrypoint with scripts (pnpm --filter cli start) and typed adapters.",
+    "acceptance_criteria": "Running pnpm --filter cli start launches playable snake; CLI respects 20x20 grid and speed ranges; direction changes responsive without crashes.",
+    "dependencies": [
+      "I2.T1",
+      "I2.T3"
+    ],
+    "parallelizable": false,
+    "done": false
+  },
+  {
+    "task_id": "I3.T2",
+    "iteration_id": "I3",
+    "iteration_goal": "Deliver functional terminal UI adapter with persistence, controls, and integration tests.",
+    "description": "Add CLI-focused tests covering persistence, renderer output formatting, and keyboard handling using Vitest/mocks.",
+    "agent_type_hint": "TestingAgent",
+    "inputs": "CLI implementation from I3.T1; Section 5 testing expectations.",
+    "target_files": [
+      "apps/cli/tests/cliRenderer.spec.ts",
+      "apps/cli/tests/persistence.spec.ts"
+    ],
+    "input_files": [
+      "apps/cli/src/main.ts",
+      "apps/cli/src/renderer.ts",
+      "packages/core/src/index.ts"
+    ],
+    "deliverables": "Automated tests verifying scoreboard updates and persistence file I/O.",
+    "acceptance_criteria": "pnpm --filter cli test passes; tests mock terminal to validate render frames and ensure file writes stay within workspace.",
+    "dependencies": [
+      "I3.T1"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I3.T3",
+    "iteration_id": "I3",
+    "iteration_goal": "Deliver functional terminal UI adapter with persistence, controls, and integration tests.",
+    "description": "Document CLI usage, configuration, persistence file location, and troubleshooting tips.",
+    "agent_type_hint": "DocumentationAgent",
+    "inputs": "CLI application (I3.T1), tests (I3.T2).",
+    "target_files": [
+      "docs/guides/cli_usage.md"
+    ],
+    "input_files": [
+      "apps/cli/src/main.ts",
+      "apps/cli/tests/cliRenderer.spec.ts"
+    ],
+    "deliverables": "Markdown guide with run instructions, control mapping, configuration table.",
+    "acceptance_criteria": "Guide references actual scripts; includes screenshots or ASCII mock-up; instructions verified against CLI behavior.",
+    "dependencies": [
+      "I3.T1",
+      "I3.T2"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I4.T1",
+    "iteration_id": "I4",
+    "iteration_goal": "Implement web SPA adapter, finalize shared tooling, and prepare build/CI workflows.",
+    "description": "Scaffold apps/web Vite React app, integrate core engine, implement canvas renderer, keyboard handling, and responsive layout.",
+    "agent_type_hint": "FrontendAgent",
+    "inputs": "api/core_engine.md; diagrams from I1; lessons from CLI adapter.",
+    "target_files": [
+      "apps/web/package.json",
+      "apps/web/tsconfig.json",
+      "apps/web/vite.config.ts",
+      "apps/web/src/main.tsx",
+      "apps/web/src/App.tsx",
+      "apps/web/src/hooks/useGame.ts",
+      "apps/web/src/renderer/canvasRenderer.ts",
+      "apps/web/src/styles/tailwind.css"
+    ],
+    "input_files": [
+      "api/core_engine.md",
+      "docs/diagrams/frame_update_sequence.puml",
+      "packages/core/src/index.ts"
+    ],
+    "deliverables": "Running SPA with pnpm --filter web dev, rendering snake, handling input, showing score.",
+    "acceptance_criteria": "pnpm --filter web build succeeds; SPA renders 20x20 grid; arrow/WASD input responsive; game loop stays within 100–200 ms frame budget.",
+    "dependencies": [
+      "I2.T1",
+      "I2.T3",
+      "I3.T1"
+    ],
+    "parallelizable": false,
+    "done": false
+  },
+  {
+    "task_id": "I4.T2",
+    "iteration_id": "I4",
+    "iteration_goal": "Implement web SPA adapter, finalize shared tooling, and prepare build/CI workflows.",
+    "description": "Implement web persistence via localStorage, add UI settings overlay, and document UX behaviors.",
+    "agent_type_hint": "FrontendAgent",
+    "inputs": "SPA from I4.T1; Section 2.1 artifact plan.",
+    "target_files": [
+      "apps/web/src/persistence/localStorageAdapter.ts",
+      "apps/web/src/components/SettingsPanel.tsx",
+      "docs/guides/web_ui.md"
+    ],
+    "input_files": [
+      "apps/web/src/App.tsx",
+      "packages/core/src/persistence.ts"
+    ],
+    "deliverables": "Persistence adapter, UX guide capturing interaction specs.",
+    "acceptance_criteria": "High scores persist across reloads; settings constrained to allowed speed range; documentation includes annotated screenshots or descriptions; lint passes.",
+    "dependencies": [
+      "I4.T1"
+    ],
+    "parallelizable": true,
+    "done": false
+  },
+  {
+    "task_id": "I4.T3",
+    "iteration_id": "I4",
+    "iteration_goal": "Implement web SPA adapter, finalize shared tooling, and prepare build/CI workflows.",
+    "description": "Configure project-wide CI scripts (lint, build, test), add Playwright/Vitest integration harness, and update README with release instructions.",
+    "agent_type_hint": "DevOpsAgent",
+    "inputs": "Completed adapters and tests; Section 5 strategy.",
+    "target_files": [
+      "package.json",
+      ".github/workflows/ci.yaml",
+      "tests/e2e/playwright.config.ts",
+      "tests/e2e/cliHarness.test.ts",
+      "tests/e2e/webHarness.test.ts",
+      "README.md"
+    ],
+    "input_files": [
+      "package.json",
+      "apps/cli/package.json",
+      "apps/web/package.json",
+      "tests/"
+    ],
+    "deliverables": "Automated CI workflow running lint/build/test, e2e harness hitting CLI/web adapters, updated documentation for building and deploying.",
+    "acceptance_criteria": "pnpm lint, pnpm test, pnpm build succeed locally; CI workflow defined for GitHub Actions; README details release steps; e2e tests validate score increments and failure states.",
+    "dependencies": [
+      "I4.T1",
+      "I4.T2"
+    ],
+    "parallelizable": true,
+    "done": false
+  }
+]

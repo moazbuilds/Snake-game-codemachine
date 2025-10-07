@@ -1,0 +1,31 @@
+@startuml
+actor Player
+participant "UI Adapter\n(CLI or Web)" as UI
+participant "Core Engine" as Engine
+participant Renderer
+participant Storage
+
+Player -> UI : key press (WASD/Arrow)
+UI -> Engine : setDirection(newDir)
+
+loop Every 100-200 ms tick
+  UI -> Engine : tick()
+  Engine -> Engine : advance snake
+  Engine -> Engine : detect collisions
+
+  alt Food consumed
+    Engine -> Engine : grow snake
+    Engine -> Engine : update score
+    Engine -> Storage : persist(highScore?)
+    Engine -> Engine : spawn new food
+  else No food this frame
+    note right of Engine : Maintain snake length
+  end
+
+  Engine -> Renderer : draw(currentState)
+end
+
+alt Collision detected
+  Engine -> UI : gameOver(finalScore)
+end
+@enduml

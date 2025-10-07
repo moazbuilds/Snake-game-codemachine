@@ -1,0 +1,50 @@
+erDiagram
+    GAMESTATE {
+        UUID state_id PK
+        INT width
+        INT height
+        ENUM direction
+        INT speed_ms
+        INT score
+    }
+
+    SNAKE {
+        UUID snake_id PK
+        UUID state_id FK
+    }
+
+    SEGMENT {
+        UUID segment_id PK
+        UUID snake_id FK
+        INT idx
+        INT x
+        INT y
+    }
+
+    FOOD {
+        UUID food_id PK
+        UUID state_id FK
+        INT x
+        INT y
+    }
+
+    SCOREENTRY {
+        UUID score_id PK
+        INT score
+        DATETIME timestamp
+        VARCHAR mode
+    }
+
+    CONFIG {
+        UUID config_id PK
+        INT grid_w
+        INT grid_h
+        INT speed_ms
+        INT initial_length
+    }
+
+    GAMESTATE ||--|| SNAKE : "has"
+    SNAKE ||--o{ SEGMENT : "comprises"
+    GAMESTATE ||--|| FOOD : "spawns"
+    GAMESTATE ||--o{ SCOREENTRY : "records"
+    CONFIG ||--o{ GAMESTATE : "applies to"

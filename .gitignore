@@ -1,0 +1,3 @@
+# Required by Git Commit Agent
+.codemachine/memory
+node_modules

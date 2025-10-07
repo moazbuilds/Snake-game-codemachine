@@ -156,7 +156,7 @@
       "I2.T2"
     ],
     "parallelizable": true,
-    "done": false
+    "done": true
   },
   {
     "task_id": "I3.T1",

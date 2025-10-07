@@ -1,0 +1,33 @@
+{
+  "name": "@snake-game/core",
+  "version": "0.1.0",
+  "description": "Shared Snake Game engine encapsulating deterministic game logic.",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "test": "echo \"Core tests not yet implemented\""
+  },
+  "license": "MIT",
+  "private": false,
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "snake",
+    "game",
+    "engine"
+  ],
+  "peerDependencies": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

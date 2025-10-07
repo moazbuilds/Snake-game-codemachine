@@ -1,3 +1,10 @@
 # Required by Git Commit Agent
 .codemachine/memory
 node_modules
+pnpm-lock.yaml
+dist
+build
+.DS_Store
+coverage
+*.log
+output.txt

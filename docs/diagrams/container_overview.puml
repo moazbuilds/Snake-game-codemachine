@@ -1,0 +1,25 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(player, "Player", "Keyboard input")
+System_Ext(cdn, "Static Hosting/CDN", "Delivers SPA")
+
+System_Boundary(sgc, "Snake Game Codemachine") {
+  Container(web_spa, "Web SPA", "TypeScript, Vite, Canvas 2D", "Runs in browser; renders grid; handles input")
+  Container(cli_app, "CLI App", "Node.js, blessed", "Terminal UI; handles keyboard; ANSI rendering")
+  Container(core_engine, "Core Game Engine", "TypeScript Library", "Game rules, loop, collision, RNG; UI-agnostic")
+
+  ContainerDb(local_storage, "Local Storage", "Browser localStorage", "Persist scores/settings (web)")
+  ContainerDb(file_store, "File Store", "JSON (Node fs)", "Persist scores/settings (CLI)")
+}
+
+Rel(player, web_spa, "Plays", "Browser/Canvas")
+Rel(player, cli_app, "Plays", "Terminal")
+Rel(web_spa, core_engine, "Uses", "ESM import")
+Rel(cli_app, core_engine, "Uses", "ESM/CJS import")
+Rel(web_spa, local_storage, "Reads/Writes scores+settings", "Web API")
+Rel(cli_app, file_store, "Reads/Writes scores+settings", "Node fs")
+Rel(cdn, web_spa, "Serves assets", "HTTPS")
+
+@enduml
+

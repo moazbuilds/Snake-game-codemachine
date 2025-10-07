@@ -1,0 +1,26 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(core_engine, "Core Game Engine", "TypeScript Library", "Game rules, loop, collision, RNG; UI-agnostic") {
+  Component(game_loop, "GameLoop", "Ticker/Timer", "Ticks at 100–200ms; orchestrates updates")
+  Component(input_port, "Input Port", "Interface", "setDirection(dir); provided by UIs")
+  Component(renderer_port, "Renderer Port", "Interface", "draw(state), clear(); implemented by UIs")
+  Component(persistence_port, "Persistence Port", "Interface", "Save/Load scores+settings")
+
+  Component(snake_model, "Snake Model", "Logic/Data", "Segments, movement, growth")
+  Component(collision, "Collision System", "Logic", "Wall/self detection on 20x20 grid")
+  Component(food_spawner, "Food Spawner", "RNG", "Places food on empty cells")
+  Component(score_manager, "ScoreManager", "Logic", "Computes and persists score")
+  Component(random, "Random", "Seeded RNG", "Deterministic for tests")
+}
+
+Rel(game_loop, input_port, "Reads current direction")
+Rel(game_loop, snake_model, "Updates position/growth")
+Rel(game_loop, collision, "Checks collisions")
+Rel(game_loop, food_spawner, "Spawns on eat")
+Rel(game_loop, renderer_port, "Renders state")
+Rel(score_manager, persistence_port, "Save/Load high scores")
+Rel(food_spawner, random, "Uses")
+
+@enduml
+

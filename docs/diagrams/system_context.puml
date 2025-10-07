@@ -1,0 +1,15 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(player, "Player", "Uses keyboard: Arrow keys or WASD")
+System_Boundary(sgc, "Snake Game Codemachine") {
+  System(snake, "Snake Game", "Classic snake playable in terminal or browser")
+}
+
+System_Ext(cdn, "Static Hosting/CDN", "e.g., GitHub Pages/Netlify/S3")
+
+Rel(player, snake, "Plays; inputs directions", "Keyboard")
+Rel(cdn, player, "Delivers SPA assets", "HTTPS")
+
+@enduml
+

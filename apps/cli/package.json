@@ -1,0 +1,25 @@
+{
+  "name": "@snake-game/cli",
+  "version": "0.1.0",
+  "description": "Terminal Snake game adapter powered by @snake-game/core.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "snake-cli": "dist/main.js"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@snake-game/core": "workspace:*",
+    "blessed": "^0.1.81"
+  },
+  "devDependencies": {
+    "@types/blessed": "^0.1.25",
+    "@types/node": "^20.11.30",
+    "tsx": "^4.15.7"
+  }
+}

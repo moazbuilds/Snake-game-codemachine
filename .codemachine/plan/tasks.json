@@ -27,7 +27,7 @@
     "acceptance_criteria": "pnpm install succeeds without errors; pnpm lint and pnpm test placeholder scripts execute (even if they noop); directory structure matches Section 3.",
     "dependencies": [],
     "parallelizable": false,
-    "done": false
+    "done": true
   },
   {
     "task_id": "I1.T2",
